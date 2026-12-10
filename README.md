@@ -33,6 +33,8 @@ pnpm docs:deploy --dry-run
 
 Pull requests build a downloadable website artifact without Cloudflare credentials. Deployments run from `main` using the GitHub `Production` environment, which must be restricted to `main` and contain the `CLOUDFLARE_API_TOKEN` environment secret.
 
+The production custom domain, `viteplay.cycraft.co`, is managed in the Cloudflare dashboard. Keep the deployment token scoped to Individual Workers Editor for `viteplay-docs`; it does not need DNS or zone permissions.
+
 ## License
 
 MIT
