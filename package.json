@@ -14,11 +14,16 @@
     "docs:serve": "vitepress serve docs",
     "release": "bumpp package.json packages/*/package.json --commit --push --tag && pnpm -r publish --access public",
     "test": "turbo run test",
-    "lint": "turbo run lint --parallel"
+    "lint": "turbo run lint --parallel",
+    "docs:prepare-cloudflare": "node scripts/prepare-cloudflare.mjs",
+    "docs:deploy": "cf deploy --prebuilt"
   },
   "devDependencies": {
+    "@cloudflare/build-output-utils": "0.9.10",
+    "@cloudflare/config": "0.30.2",
     "@types/node": "16.18.32",
     "bumpp": "^9.1.0",
+    "cf": "1.0.0-beta.28",
     "prettier": "2.8.8",
     "tsup": "^6.7.0",
     "turbo": "^1.9.9",

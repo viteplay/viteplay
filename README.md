@@ -21,6 +21,18 @@ To build all public packages:
 pnpm build
 ```
 
+## Documentation hosting
+
+The VitePress docs are hosted as Cloudflare Workers static assets. To build and package the site locally:
+
+```bash
+pnpm docs:build
+pnpm docs:prepare-cloudflare
+pnpm docs:deploy --dry-run
+```
+
+Pull requests build a downloadable website artifact without Cloudflare credentials. Deployments run from `main` using the GitHub `Production` environment, which must be restricted to `main` and contain the `CLOUDFLARE_API_TOKEN` environment secret.
+
 ## License
 
 MIT
